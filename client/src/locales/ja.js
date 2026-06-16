@@ -6,8 +6,31 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充計画',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
+  },
+
+  // Restocking
+  restocking: {
+    title: '補充計画',
+    description: '需要予測に基づき、予算内で補充対象を自動選択します',
+    budgetTitle: '利用可能予算',
+    recommendations: '補充推奨品',
+    selectedItems: '選択品目数',
+    totalCost: '合計費用',
+    budgetRemaining: '残余予算',
+    itemsNoCost: 'コストデータなし品目',
+    placeOrder: '補充注文を発注',
+    orderSubmitted: '補充注文を発注しました。注文タブをご確認ください。',
+    noCostWarning: '{count}件の品目は在庫コストデータがないため、自動選択から除外されます。',
+    submittedOrders: '発注済み補充注文',
+    expectedDelivery: '予定配達日',
+    leadTime: 'リードタイム',
+    leadTimeDays: '14日リードタイム',
+    demandGap: '需要ギャップ',
+    restockQty: '補充数量',
+    lineTotal: '行合計'
   },
 
   // Dashboard
