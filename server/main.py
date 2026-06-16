@@ -80,6 +80,7 @@ class Order(BaseModel):
     actual_delivery: Optional[str] = None
     warehouse: Optional[str] = None
     category: Optional[str] = None
+    order_type: Optional[str] = None
 
 class DemandForecast(BaseModel):
     id: str
@@ -119,6 +120,18 @@ class CreatePurchaseOrderRequest(BaseModel):
     unit_cost: float
     expected_delivery_date: str
     notes: Optional[str] = None
+
+class CreateOrderRequest(BaseModel):
+    order_number: str
+    customer: str
+    items: List[dict]
+    status: str
+    order_date: str
+    expected_delivery: str
+    total_value: float
+    warehouse: Optional[str] = None
+    category: Optional[str] = None
+    order_type: Optional[str] = None
 
 # API endpoints
 @app.get("/")
@@ -160,6 +173,27 @@ def get_order(order_id: str):
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
     return order
+
+@app.post("/api/orders", response_model=Order, status_code=201)
+def create_order(request: CreateOrderRequest):
+    """Create a new order (customer or restocking)."""
+    new_id = str(len(orders) + 1)
+    new_order = {
+        "id": new_id,
+        "order_number": request.order_number,
+        "customer": request.customer,
+        "items": request.items,
+        "status": request.status,
+        "order_date": request.order_date,
+        "expected_delivery": request.expected_delivery,
+        "total_value": request.total_value,
+        "actual_delivery": None,
+        "warehouse": request.warehouse,
+        "category": request.category,
+        "order_type": request.order_type,
+    }
+    orders.append(new_order)
+    return new_order
 
 @app.get("/api/demand", response_model=List[DemandForecast])
 def get_demand_forecasts():

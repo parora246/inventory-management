@@ -6,8 +6,31 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking Planner',
+    description: 'Auto-select items to restock within your budget based on demand forecasts',
+    budgetTitle: 'Available Budget',
+    recommendations: 'Restock Recommendations',
+    selectedItems: 'Selected Items',
+    totalCost: 'Total Cost',
+    budgetRemaining: 'Budget Remaining',
+    itemsNoCost: 'Items Without Cost Data',
+    placeOrder: 'Place Restocking Order',
+    orderSubmitted: 'Order submitted successfully. View it in the Orders tab.',
+    noCostWarning: '{count} item(s) have no inventory cost match and are excluded from auto-selection.',
+    submittedOrders: 'Submitted Restocking Orders',
+    expectedDelivery: 'Expected Delivery',
+    leadTime: 'Lead Time',
+    leadTimeDays: '14-day lead time',
+    demandGap: 'Demand Gap',
+    restockQty: 'Restock Qty',
+    lineTotal: 'Line Total'
   },
 
   // Dashboard
